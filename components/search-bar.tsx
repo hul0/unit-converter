@@ -27,7 +27,6 @@ export function SearchBar({ onSelect, selectedConverter, onClearFilter }: Search
         setIsOpen(false)
       }
     }
-
     document.addEventListener("mousedown", handleClickOutside)
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
@@ -45,54 +44,60 @@ export function SearchBar({ onSelect, selectedConverter, onClearFilter }: Search
   }
 
   return (
-    <div ref={searchRef} className="relative w-full max-w-2xl">
+    <div ref={searchRef} className="relative w-full max-w-full sm:max-w-2xl mx-auto">
+      {/* Search Input - Mobile optimized */}
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={18} />
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 sm:h-4 sm:w-4 text-muted-foreground pointer-events-none" />
         <input
           type="text"
-          placeholder="Search 30+ converters... (e.g., 'length', 'pressure', 'data')"
+          placeholder="Search converters..."
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)
             setIsOpen(true)
           }}
           onFocus={() => setIsOpen(true)}
-          className="w-full pl-10 pr-10 py-3 rounded-lg border border-input bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 transition-shadow text-sm"
+          className="w-full pl-10 pr-10 py-3 sm:py-2.5 text-base sm:text-sm rounded-lg border border-input bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 transition-shadow min-h-[48px] sm:min-h-[44px]"
         />
         {(query || selectedConverter) && (
           <button
             onClick={handleClear}
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors touch-manipulation p-1"
+            aria-label="Clear search"
           >
-            <X size={16} />
+            <X className="h-5 w-5 sm:h-4 sm:w-4" />
           </button>
         )}
       </div>
 
+      {/* Results Dropdown - Mobile responsive */}
       {isOpen && results.length > 0 && (
-        <div className="absolute top-full mt-2 w-full bg-card border border-border rounded-lg shadow-lg z-50 overflow-hidden">
-          <div className="max-h-80 overflow-y-auto">
-            {results.map((converter) => (
-              <button
-                key={converter.key}
-                onClick={() => handleSelect(converter.key)}
-                className={`w-full text-left px-4 py-2.5 hover:bg-secondary/50 transition-colors border-b border-border/50 last:border-b-0 ${
-                  selectedConverter === converter.key ? "bg-secondary" : ""
-                }`}
-              >
-                <div className="font-medium text-sm text-card-foreground">{converter.category.name}</div>
-                <div className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
-                  {converter.category.description}
-                </div>
-              </button>
-            ))}
-          </div>
+        <div className="absolute z-50 w-full mt-2 bg-popover border border-border rounded-lg shadow-lg max-h-[60vh] sm:max-h-96 overflow-y-auto">
+          {results.map((converter) => (
+            <button
+              key={converter.key}
+              onClick={() => handleSelect(converter.key)}
+              className={`w-full text-left px-4 py-3 sm:py-2.5 hover:bg-secondary/50 transition-colors border-b border-border/50 last:border-b-0 touch-manipulation ${
+                selectedConverter === converter.key ? "bg-secondary" : ""
+              }`}
+            >
+              <div className="font-medium text-sm sm:text-base text-foreground">
+                {converter.category.name}
+              </div>
+              <div className="text-xs sm:text-sm text-muted-foreground mt-0.5 line-clamp-2">
+                {converter.category.description}
+              </div>
+            </button>
+          ))}
         </div>
       )}
 
+      {/* No Results - Mobile friendly */}
       {isOpen && query && results.length === 0 && (
-        <div className="absolute top-full mt-2 w-full bg-card border border-border rounded-lg shadow-lg p-4 text-center text-muted-foreground text-sm">
-          No converters found for "{query}"
+        <div className="absolute z-50 w-full mt-2 bg-popover border border-border rounded-lg shadow-lg p-4 text-center">
+          <p className="text-sm text-muted-foreground">
+            No converters found for "<span className="font-medium text-foreground">{query}</span>"
+          </p>
         </div>
       )}
     </div>

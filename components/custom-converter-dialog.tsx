@@ -58,59 +58,79 @@ export function CustomConverterDialog({ onSave }: CustomConverterDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 bg-transparent">
-          <Plus size={16} />
-          <span className="hidden sm:inline">Create Custom</span>
-          <span className="sm:hidden">Custom</span>
+        <Button 
+          variant="outline" 
+          size="sm" 
+          className="gap-1.5 sm:gap-2 h-9 sm:h-8 px-3 sm:px-2 text-xs sm:text-sm touch-manipulation"
+        >
+          <Plus className="h-4 w-4" />
+          <span className="hidden xs:inline">Create</span>
+          <span className="hidden sm:inline">Custom</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="w-[calc(100%-2rem)] sm:w-full max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Create Custom Conversion</DialogTitle>
-          <DialogDescription>Define your own conversion factor between two units.</DialogDescription>
+          <DialogDescription>
+            Define your own conversion factor between two units.
+          </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
-          <div className="grid gap-2">
-            <Label htmlFor="name">Conversion Name</Label>
-            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., USD to EUR" />
+        
+        {/* Form - Mobile optimized */}
+        <div className="space-y-4 py-4">
+          {/* Conversion Name */}
+          <div className="space-y-2">
+            <Label htmlFor="name" className="text-sm font-medium">Conversion Name</Label>
+            <Input
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g., USD to EUR"
+              className="h-11 sm:h-10 text-base sm:text-sm"
+            />
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="fromUnit">From Unit</Label>
+
+          {/* From Unit */}
+          <div className="space-y-2">
+            <Label className="text-sm font-medium">From Unit</Label>
+            <div className="grid grid-cols-1 sm:grid-cols-[1fr_100px] gap-2">
               <Input
-                id="fromUnit"
                 value={fromUnit}
                 onChange={(e) => setFromUnit(e.target.value)}
                 placeholder="e.g., US Dollar"
+                className="h-11 sm:h-10 text-base sm:text-sm"
               />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="fromSymbol">Symbol</Label>
               <Input
-                id="fromSymbol"
                 value={fromSymbol}
                 onChange={(e) => setFromSymbol(e.target.value)}
                 placeholder="e.g., $"
+                className="h-11 sm:h-10 text-base sm:text-sm"
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="toUnit">To Unit</Label>
-              <Input id="toUnit" value={toUnit} onChange={(e) => setToUnit(e.target.value)} placeholder="e.g., Euro" />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="toSymbol">Symbol</Label>
+
+          {/* To Unit */}
+          <div className="space-y-2">
+            <Label className="text-sm font-medium">To Unit</Label>
+            <div className="grid grid-cols-1 sm:grid-cols-[1fr_100px] gap-2">
               <Input
-                id="toSymbol"
+                value={toUnit}
+                onChange={(e) => setToUnit(e.target.value)}
+                placeholder="e.g., Euro"
+                className="h-11 sm:h-10 text-base sm:text-sm"
+              />
+              <Input
                 value={toSymbol}
                 onChange={(e) => setToSymbol(e.target.value)}
                 placeholder="e.g., €"
+                className="h-11 sm:h-10 text-base sm:text-sm"
               />
             </div>
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="factor">Conversion Factor</Label>
+
+          {/* Conversion Factor */}
+          <div className="space-y-2">
+            <Label htmlFor="factor" className="text-sm font-medium">Conversion Factor</Label>
             <Input
               id="factor"
               type="number"
@@ -118,15 +138,28 @@ export function CustomConverterDialog({ onSave }: CustomConverterDialogProps) {
               value={factor}
               onChange={(e) => setFactor(e.target.value)}
               placeholder="1 From = ? To (e.g., 0.92)"
+              className="h-11 sm:h-10 text-base sm:text-sm"
             />
-            <p className="text-xs text-muted-foreground">Enter how many "To" units equal 1 "From" unit</p>
+            <p className="text-xs text-muted-foreground">
+              Enter how many "To" units equal 1 "From" unit
+            </p>
           </div>
         </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>
+
+        <DialogFooter className="flex-col sm:flex-row gap-2 sm:gap-0">
+          <Button 
+            variant="outline" 
+            onClick={() => setOpen(false)}
+            className="w-full sm:w-auto h-11 sm:h-10 touch-manipulation order-2 sm:order-1"
+          >
             Cancel
           </Button>
-          <Button onClick={handleSave}>Save Conversion</Button>
+          <Button 
+            onClick={handleSave}
+            className="w-full sm:w-auto h-11 sm:h-10 touch-manipulation order-1 sm:order-2"
+          >
+            Save Conversion
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

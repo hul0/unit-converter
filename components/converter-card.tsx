@@ -3,7 +3,7 @@
 import type React from "react"
 import { useState, useCallback } from "react"
 import { Card } from "@/components/ui/card"
-import { ArrowRightLeft, History } from "lucide-react"
+import { ArrowRightLeft } from "lucide-react"
 import { addToHistory } from "@/lib/storage"
 
 interface Unit {
@@ -33,7 +33,6 @@ export function ConverterCard({ title, description, units, onConvert, categoryKe
       const convertedResult = onConvert(num, from, to)
       setResult(convertedResult)
 
-      // Add to history if it's a meaningful conversion
       if (num !== 0 && from !== to) {
         addToHistory({
           category: categoryKey,
@@ -45,7 +44,6 @@ export function ConverterCard({ title, description, units, onConvert, categoryKe
           toSymbol: units[to].symbol,
         })
       }
-
       return convertedResult
     },
     [onConvert, categoryKey, units],
@@ -76,7 +74,6 @@ export function ConverterCard({ title, description, units, onConvert, categoryKe
     performConversion(inputValue, toUnit, temp)
   }
 
-  // Format result with appropriate precision
   const formatResult = (num: number): string => {
     if (num === 0) return "0"
     if (isNaN(num) || !isFinite(num)) return "Invalid"
@@ -87,33 +84,37 @@ export function ConverterCard({ title, description, units, onConvert, categoryKe
   }
 
   return (
-    <Card className="p-5 bg-card hover:shadow-md transition-all duration-200 border-border/50">
-      <div className="flex items-start justify-between mb-3">
-        <div>
-          <h3 className="text-base font-semibold text-card-foreground">{title}</h3>
-          {description && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{description}</p>}
+    <Card className="p-4 sm:p-6 space-y-4 hover:shadow-lg transition-shadow">
+      {/* Header - Mobile optimized */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-base sm:text-lg text-foreground truncate">{title}</h3>
+          {description && <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 line-clamp-2">{description}</p>}
         </div>
         {isSpecial && (
-          <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-medium">Special</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-accent/40 blue w-fit">
+            Special
+          </span>
         )}
       </div>
 
+      {/* Converter Layout - Mobile-first stacked, desktop horizontal */}
       <div className="space-y-3">
         {/* From Unit */}
-        <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-muted-foreground">From</label>
-          <div className="flex gap-2">
+        <div className="space-y-2">
+          <label className="text-xs sm:text-sm font-medium text-muted-foreground">From</label>
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="number"
               value={inputValue}
               onChange={handleInputChange}
+              className="flex-1 px-3 py-2.5 sm:py-2 text-base sm:text-sm rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 transition-shadow min-h-[44px] sm:min-h-[40px]"
               placeholder="Enter value"
-              className="flex-1 px-3 py-2 text-sm border border-input rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 transition-shadow"
             />
             <select
               value={fromUnit}
               onChange={handleFromUnitChange}
-              className="px-2 py-2 text-sm border border-input rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 min-w-[100px] transition-shadow"
+              className="flex-1 px-3 py-2.5 sm:py-2 text-base sm:text-sm rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 transition-shadow appearance-none cursor-pointer min-h-[44px] sm:min-h-[40px]"
             >
               {unitKeys.map((key) => (
                 <option key={key} value={key}>
@@ -124,31 +125,31 @@ export function ConverterCard({ title, description, units, onConvert, categoryKe
           </div>
         </div>
 
-        {/* Swap Button */}
+        {/* Swap Button - Larger touch target on mobile */}
         <div className="flex justify-center">
           <button
             onClick={handleSwap}
-            className="p-1.5 rounded-full hover:bg-secondary transition-colors text-primary"
+            className="p-3 sm:p-2 rounded-full hover:bg-secondary transition-colors touch-manipulation min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center"
             aria-label="Swap units"
           >
-            <ArrowRightLeft size={16} />
+            <ArrowRightLeft className="h-5 w-5 sm:h-4 sm:w-4 text-muted-foreground" />
           </button>
         </div>
 
         {/* To Unit */}
-        <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-muted-foreground">To</label>
-          <div className="flex gap-2">
+        <div className="space-y-2">
+          <label className="text-xs sm:text-sm font-medium text-muted-foreground">To</label>
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               value={formatResult(result)}
               readOnly
-              className="flex-1 px-3 py-2 text-sm border border-input rounded-md bg-muted/30 text-foreground font-mono"
+              className="flex-1 px-3 py-2.5 sm:py-2 text-base sm:text-sm rounded-lg border border-input bg-muted/50 text-foreground min-h-[44px] sm:min-h-[40px]"
             />
             <select
               value={toUnit}
               onChange={handleToUnitChange}
-              className="px-2 py-2 text-sm border border-input rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 min-w-[100px] transition-shadow"
+              className="flex-1 px-3 py-2.5 sm:py-2 text-base sm:text-sm rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 transition-shadow appearance-none cursor-pointer min-h-[44px] sm:min-h-[40px]"
             >
               {unitKeys.map((key) => (
                 <option key={key} value={key}>
@@ -158,14 +159,14 @@ export function ConverterCard({ title, description, units, onConvert, categoryKe
             </select>
           </div>
         </div>
+      </div>
 
-        {/* Conversion Summary */}
-        <div className="pt-2 text-xs text-muted-foreground bg-secondary/30 p-2 rounded flex items-center justify-center gap-1.5">
-          <History size={12} />
-          <span className="font-mono">
-            {inputValue || "0"} {units[fromUnit].symbol} = {formatResult(result)} {units[toUnit].symbol}
-          </span>
-        </div>
+      {/* Result Summary - Better mobile formatting */}
+      <div className="pt-3 border-t border-border/50">
+        <p className="text-xs sm:text-sm text-muted-foreground text-center break-words">
+          <span className="font-medium text-foreground">{inputValue || "0"}</span> {units[fromUnit].symbol} ={" "}
+          <span className="font-medium text-foreground">{formatResult(result)}</span> {units[toUnit].symbol}
+        </p>
       </div>
     </Card>
   )
